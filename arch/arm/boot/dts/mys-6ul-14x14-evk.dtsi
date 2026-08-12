@@ -177,6 +177,20 @@
 			gpios = <&gpio5 2 GPIO_ACTIVE_LOW>;
 			default-state = "off";
 		};
+
+	/* led blink using pinmux */
+	led2: user2 {
+                        label = "user2";
+                        gpios = <&gpio1 20 GPIO_ACTIVE_LOW>;
+                        default-state = "off";  
+                };
+
+	/* led blink using pinmux */
+        led3: user3 {
+                        label = "user3";
+                        gpios = <&gpio1 22 GPIO_ACTIVE_HIGH>;
+                        default-state = "off";  
+                };
 	};
 
 	gpio-keys {
@@ -523,15 +537,15 @@
 	status = "okay";
 };
 
-&uart2 {
-	pinctrl-names = "default";
-	pinctrl-0 = <&pinctrl_uart2>;
-	uart-has-rtscts;
-	/* for DTE mode, add below change */
-	/* fsl,dte-mode; */
-	/* pinctrl-0 = <&pinctrl_uart2dte>; */
-	status = "disabled";
-};
+//&uart2 {
+//	pinctrl-names = "default";
+//	pinctrl-0 = <&pinctrl_uart2>;
+//	uart-has-rtscts;
+//	/* for DTE mode, add below change */
+//	/* fsl,dte-mode; */
+//	/* pinctrl-0 = <&pinctrl_uart2dte>; */
+//	status = "disabled";
+//};
 
 &uart3 {
 	pinctrl-names = "default";
@@ -775,6 +789,9 @@
 		fsl,pins = <
             MX6UL_PAD_SNVS_TAMPER1__GPIO5_IO01 0x1b0b0
             MX6UL_PAD_SNVS_TAMPER2__GPIO5_IO02 0x1b0b0
+	    MX6UL_PAD_UART2_TX_DATA__GPIO1_IO20 0x1b0b0
+            MX6UL_PAD_UART2_CTS_B__GPIO1_IO22 0x1b0b0
+            MX6UL_PAD_UART2_RX_DATA__GPIO1_IO21 0x1b0b0
 		>;
 	};
 
